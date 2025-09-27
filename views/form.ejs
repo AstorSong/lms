@@ -1,0 +1,14 @@
+<form class="card" method="post" action="<%= book ? ('/update/' + book.id) : '/create' %>">
+  <h3 style="margin-top:0"><%= book ? 'Edit Book' : 'Add Book' %></h3>
+  <label> Title <input type="text" name="title" value="<%= book?.title || '' %>" required/> </label>
+  <label> Author <input type="text" name="author" value="<%= book?.author || '' %>" required/> </label>
+  <label> Genre <input type="text" name="genre" value="<%= book?.genre || '' %>"/> </label>
+  <label> Publisher <input type="text" name="publisher" value="<%= book?.publisher || '' %>"/> </label>
+  <label> Published Date <input type="date" name="publishedDate" value="<%= (book?.publishedDate || '').slice(0,10) %>"/> </label>
+  <label> Cover Image URL <input type="text" name="coverImageUrl" value="<%= book?.coverImageUrl || '' %>"/> </label>
+  <label class="row"><input type="checkbox" name="isAvailable" <%= (book?.isAvailable ?? true) ? 'checked' : '' %>/> Available</label>
+  <div class="row">
+    <button type="submit">Save</button>
+    <a href="/">Cancel</a>
+  </div>
+</form>

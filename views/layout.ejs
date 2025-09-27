@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>LMS (EC2 + S3)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #0b0b0c; color: #e9eaee; }
+    header, main { max-width: 900px; margin: 0 auto; padding: 16px; }
+    a, button, input, select { padding: 8px 10px; border-radius: 10px; border: 1px solid #2a2a2f; background: #151517; color: #e9eaee; text-decoration: none; }
+    button { cursor: pointer; }
+    .card { background:#131317; border:1px solid #222; border-radius:16px; padding:16px; margin-bottom:12px; }
+    .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .right { margin-left:auto; }
+    label { display:flex; flex-direction:column; gap:6px; margin-bottom:10px; }
+    input[type="text"], input[type="date"] { width: 100%; }
+    .danger { background:#3a0b0b; border-color:#5b1313; }
+  </style>
+</head>
+<body>
+  <header class="row">
+    <h2>📚 LMS (EC2 reads/writes S3)</h2>
+    <a class="right" href="/new">+ Add Book</a>
+  </header>
+  <main><%- body %></main>
+</body>
+</html>

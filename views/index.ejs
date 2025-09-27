@@ -1,0 +1,27 @@
+<% if (!books.length) { %>
+  <div class="card">No books yet. <a href="/new">Add one</a>.</div>
+<% } %>
+
+<% books.forEach(b => { %>
+  <div class="card">
+    <div class="row">
+      <div style="flex:1">
+        <h3 style="margin:0 0 8px 0"><%= b.title %></h3>
+        <div><strong>Author:</strong> <%= b.author || '—' %></div>
+        <div><strong>Genre:</strong> <%= b.genre || '—' %> | <strong>Publisher:</strong> <%= b.publisher || '—' %></div>
+        <div><strong>Published:</strong> <%= b.publishedDate || '—' %></div>
+        <div><strong>Status:</strong> <%= b.isAvailable ? 'Available' : 'Checked Out' %></div>
+        <% if (b.coverImageUrl) { %>
+          <div style="margin-top:8px"><img src="<%= b.coverImageUrl %>" alt="cover" style="max-height:140px;border-radius:10px"/></div>
+        <% } %>
+      </div>
+      <div class="row">
+        <form method="post" action="/toggle/<%= b.id %>"><button>Toggle</button></form>
+        <a href="/edit/<%= b.id %>">Edit</a>
+        <form method="post" action="/delete/<%= b.id %>" onsubmit="return confirm('Delete this book?')">
+          <button class="danger">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+<% }) %>
